@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>20대 청년 사회인식 조사 · 응답 영상 녹화</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07080b; --panel: #0e1015; --panel-2: #14171f;
+    --border: #1f2230; --border-strong: #2a2f3f;
+    --text: #d8dce6; --text-dim: #8b91a3; --silver: #cfd3df;
+    --accent: #6ad1ff; --green: #2ce69b; --red: #ff3a4a; --yellow: #ffd23f;
+    --dropbox: #0061fe;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: var(--sans); min-height: 100vh; overflow-x: hidden; }
+  body {
+    background:
+      radial-gradient(ellipse at top left, rgba(106,209,255,0.04), transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(44,230,155,0.03), transparent 50%),
+      var(--bg);
+    display: flex; justify-content: center; padding: 16px;
+  }
+  .console {
+    width: 1320px; max-width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px; padding: 20px 22px 22px;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.02) inset, 0 30px 60px rgba(0,0,0,0.6);
+  }
+
+  /* ─── LOADING ─── */
+  .loading {
+    position: fixed; inset: 0;
+    background: rgba(7,8,11,0.97); z-index: 9999;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 24px; backdrop-filter: blur(8px);
+  }
+  .loading.hidden { display: none; }
+  .loading-icon { font-size: 48px; margin-bottom: 18px; animation: spin 2s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-title { font-family: var(--mono); font-size: 16px; letter-spacing: 2px;
+    color: var(--silver); margin-bottom: 8px; font-weight: 700; }
+  .loading-msg { color: var(--yellow); font-size: 15px; line-height: 1.6;
+    max-width: 420px; margin-bottom: 22px; font-weight: 500; }
+  .loading-bar { width: 280px; max-width: 80vw; height: 6px;
+    background: var(--panel-2); border-radius: 3px; overflow: hidden; border: 1px solid var(--border); }
+  .loading-fill { height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--green), var(--accent));
+    transition: width 0.4s ease; box-shadow: 0 0 10px var(--green); }
+  .loading-step { font-family: var(--mono); font-size: 11px;
+    color: var(--text-dim); margin-top: 12px; letter-spacing: 1px; }
+
+  /* ─── HEADER ─── */
+  .header { display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; padding-bottom: 14px;
+    border-bottom: 1px solid var(--border); margin-bottom: 14px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark { width: 30px; height: 30px;
+    border: 1.5px solid var(--silver); border-radius: 6px;
+    display: grid; place-items: center;
+    font-family: var(--mono); font-weight: 700; color: var(--silver);
+    font-size: 14px; background: linear-gradient(135deg, #1a1d27, #0d0f15); }
+  .brand-text { line-height: 1.15; }
+  .brand-title { font-size: 17px; font-weight: 700; color: var(--silver); letter-spacing: 0.3px; }
+  .brand-sub { font-family: var(--mono); font-size: 10px;
+    letter-spacing: 1.5px; color: var(--text-dim); margin-top: 3px; }
+  .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-family: var(--mono); font-size: 9px;
+    letter-spacing: 1.5px; color: var(--text-dim); text-transform: uppercase; }
+  input[type="text"] { background: var(--panel-2);
+    border: 1px solid var(--border-strong); color: var(--silver);
+    padding: 10px 12px; border-radius: 6px;
+    font-family: var(--mono); font-size: 14px; width: 120px;
+    outline: none; transition: border-color 0.15s; }
+  input[type="text"]:focus { border-color: var(--accent); }
+  input[type="text"]:disabled { opacity: 0.5; }
+  .timer { font-family: var(--mono); font-size: 18px; font-weight: 700;
+    color: var(--green); background: var(--panel-2);
+    padding: 8px 14px; border-radius: 6px;
+    border: 1px solid var(--border-strong); letter-spacing: 2px;
+    text-shadow: 0 0 8px rgba(44,230,155,0.25); }
+  .status-wrap { display: flex; align-items: center; gap: 8px;
+    background: var(--panel-2); padding: 8px 14px; border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    font-family: var(--mono); font-size: 11px;
+    color: var(--text-dim); letter-spacing: 1.5px; }
+  .status-dot { width: 9px; height: 9px; border-radius: 50%;
+    background: var(--text-dim); transition: all 0.2s; }
+  .status-dot.live { background: var(--red); box-shadow: 0 0 12px var(--red); animation: pulseDot 1s infinite; }
+  .status-dot.ready { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  /* ─── CANVAS ─── */
+  .canvas-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9;
+    background: #000; border: 1px solid var(--border-strong);
+    border-radius: 8px; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+  .corner-tag { position: absolute; font-family: var(--mono);
+    font-size: 10px; letter-spacing: 1.5px; color: var(--text-dim);
+    background: rgba(7,8,11,0.65); border: 1px solid var(--border);
+    padding: 4px 8px; border-radius: 4px; backdrop-filter: blur(4px); }
+  .corner-bl { bottom: 10px; left: 10px; }
+  .corner-br { bottom: 10px; right: 10px; color: var(--silver); }
+  video { display: none; }
+
+  .warning { margin: 14px 0 10px; color: var(--yellow);
+    background: linear-gradient(90deg, rgba(255,210,63,0.10), rgba(255,210,63,0.04));
+    border: 1px solid rgba(255,210,63,0.35);
+    border-left: 3px solid var(--yellow);
+    padding: 12px 16px; border-radius: 4px;
+    font-size: 14px; letter-spacing: 0.3px; font-weight: 500; line-height: 1.5; }
+  .task-guide {
+    margin: 16px 0 14px;
+    background: linear-gradient(90deg, rgba(106,209,255,0.10), rgba(106,209,255,0.03));
+    border: 1px solid rgba(106,209,255,0.30);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px; border-radius: 6px;
+  }
+  .task-guide .task-main {
+    margin: 0; color: #fff;
+    font-size: 15.5px; font-weight: 600; line-height: 1.65;
+  }
+  .task-guide .task-sub {
+    margin: 10px 0 0; color: var(--text-dim);
+    font-size: 13px; font-weight: 400; line-height: 1.6;
+  }
+  @media (max-width: 640px) {
+    .task-guide { padding: 13px 15px; }
+    .task-guide .task-main { font-size: 14px; }
+    .task-guide .task-sub { font-size: 12px; }
+  }
+
+  .audio-section { margin: 12px 0 16px; }
+  .audio-header { display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px;
+    color: var(--text-dim); margin-bottom: 6px; }
+  .audio-bar { position: relative; width: 100%; height: 22px;
+    background: var(--panel-2); border: 1px solid var(--border-strong);
+    border-radius: 4px; overflow: hidden; }
+  .audio-bar::before { content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 5% 100%; opacity: 0.5; pointer-events: none; z-index: 2; }
+  .audio-level { height: 100%; width: 0%;
+    background: linear-gradient(90deg, #2ce69b 0%, #2ce69b 55%, #ffd23f 75%, #ff3a4a 100%);
+    transition: width 0.04s linear; box-shadow: 0 0 10px rgba(44,230,155,0.4) inset; }
+  .audio-peak { position: absolute; top: 0; width: 2px; height: 100%;
+    background: var(--silver); box-shadow: 0 0 6px var(--silver);
+    transition: left 0.1s ease-out; z-index: 3; }
+
+  .buttons { display: flex; gap: 12px; justify-content: center;
+    margin-top: 4px; flex-wrap: wrap; }
+  button { font-family: var(--mono); font-weight: 700;
+    font-size: 13px; letter-spacing: 2.5px;
+    padding: 16px 28px; border: 1px solid transparent;
+    border-radius: 6px; cursor: pointer; transition: all 0.15s;
+    min-width: 220px; touch-action: manipulation; }
+  .btn-start { background: linear-gradient(180deg, #2ce69b, #1bb47a);
+    color: #04150d; border-color: rgba(255,255,255,0.15);
+    box-shadow: 0 0 0 1px rgba(44,230,155,0.3), 0 4px 16px rgba(44,230,155,0.25); }
+  .btn-start:hover { transform: translateY(-1px);
+    box-shadow: 0 0 0 1px rgba(44,230,155,0.5), 0 6px 22px rgba(44,230,155,0.35); }
+  .btn-start.recording {
+    background: linear-gradient(180deg, #ff3a4a, #c41e2b);
+    color: #fff; animation: blink 0.9s infinite; }
+  @keyframes blink {
+    0%, 100% { box-shadow: 0 0 0 1px rgba(255,58,74,0.6), 0 0 28px rgba(255,58,74,0.7); filter: brightness(1.1); }
+    50%     { box-shadow: 0 0 0 1px rgba(255,58,74,0.2), 0 0 6px rgba(255,58,74,0.2); filter: brightness(0.7); }
+  }
+  .btn-stop { background: var(--panel-2); color: var(--silver); border-color: var(--border-strong); }
+  .btn-stop:hover:not(:disabled) { background: #1c2030; border-color: var(--silver); color: #fff; }
+  .btn-stop:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-stop.armed { border-color: var(--red); color: var(--red); }
+  .btn-stop.armed:hover { background: rgba(255,58,74,0.1); }
+
+  /* ─── PID GATEWAY MODAL (Step 1) ─── */
+  .pid-modal {
+    position: fixed; inset: 0;
+    background: rgba(7,8,11,0.97); backdrop-filter: blur(8px);
+    z-index: 9997;
+    display: none;
+    align-items: flex-start; justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pid-modal.show { display: flex; }
+  .pid-card {
+    background: var(--panel);
+    border: 1.5px solid var(--accent);
+    border-radius: 16px;
+    padding: 32px 28px 26px;
+    max-width: 500px; width: 100%;
+    text-align: center;
+    box-shadow: 0 0 80px rgba(106,209,255,0.18), 0 30px 60px rgba(0,0,0,0.7);
+    margin: auto;
+  }
+  .pid-step-badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    background: rgba(106,209,255,0.08);
+    border: 1px solid rgba(106,209,255,0.3);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .pid-card h1 {
+    font-size: 24px; font-weight: 700;
+    color: #fff; margin: 0 0 10px;
+    letter-spacing: -0.3px;
+  }
+  .pid-card .pid-instructions {
+    color: var(--text-dim);
+    font-size: 14.5px;
+    margin: 0 0 24px;
+    line-height: 1.65;
+  }
+  .pid-card .pid-instructions strong { color: var(--yellow); }
+
+  /* Random code display box */
+  .code-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: var(--panel-2);
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    padding: 26px 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 0 0 4px rgba(106,209,255,0.10), inset 0 0 30px rgba(106,209,255,0.05);
+  }
+  #codeInput {
+    font-family: var(--mono);
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 8px;
+    color: #fff;
+    background: transparent;
+    border: none;
+    outline: none;
+    text-align: center;
+    text-transform: uppercase;
+    width: 100%;
+    padding: 0;
+    text-shadow: 0 0 18px rgba(106,209,255,0.5);
+  }
+  #codeInput::placeholder {
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 8px;
+  }
+  .code-copy-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--panel);
+    border: 1px solid var(--border-strong);
+    color: var(--accent);
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    padding: 8px 12px !important;
+    border-radius: 6px;
+    min-width: 0 !important;
+    cursor: pointer;
+  }
+  .code-copy-btn:hover { background: var(--accent); color: #04161f; }
+  .code-copy-btn.copied { background: var(--green); color: #04150d; border-color: var(--green); }
+  .code-warn {
+    background: linear-gradient(90deg, rgba(255,210,63,0.10), rgba(255,210,63,0.04));
+    border: 1px solid rgba(255,210,63,0.35);
+    border-left: 3px solid var(--yellow);
+    border-radius: 4px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--yellow);
+    line-height: 1.6;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .pid-error {
+    color: var(--red);
+    font-size: 13px;
+    min-height: 22px;
+    margin: 6px 0 14px;
+    font-weight: 500;
+  }
+  .btn-pid-confirm {
+    width: 100%;
+    font-size: 14px !important;
+    padding: 18px !important;
+    background: linear-gradient(180deg, var(--accent), #2891d4);
+    color: #04161f;
+    border-color: rgba(255,255,255,0.15);
+    box-shadow: 0 0 0 1px rgba(106,209,255,0.3), 0 4px 16px rgba(106,209,255,0.25);
+    margin-top: 6px;
+  }
+  .btn-pid-confirm:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 1px rgba(106,209,255,0.5), 0 6px 22px rgba(106,209,255,0.4);
+  }
+  .pid-card .pid-footer {
+    display: block;
+    color: var(--text-dim);
+    font-size: 12px;
+    margin-top: 16px;
+    line-height: 1.5;
+  }
+
+  /* Prominent PID display in header */
+  .pid-display-field {
+    position: relative;
+  }
+  .pid-display-box {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--panel-2);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 4px 4px 4px 14px;
+    transition: border-color 0.2s;
+  }
+  .pid-display-box.set { border-color: var(--accent); }
+  .pid-display {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-dim);
+    letter-spacing: 3px;
+    min-width: 90px;
+    text-align: center;
+  }
+  .pid-display.set {
+    color: var(--accent);
+    text-shadow: 0 0 14px rgba(106,209,255,0.4);
+  }
+  .pid-edit-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 8px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    min-width: 0 !important;
+    cursor: pointer;
+    letter-spacing: 0 !important;
+    font-weight: 500 !important;
+    transition: all 0.15s;
+  }
+  .pid-edit-btn:hover:not(:disabled) {
+    color: var(--accent); border-color: var(--accent);
+  }
+  .pid-edit-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  /* START button disabled glow before PID set */
+  .btn-start:disabled {
+    background: var(--panel-2) !important;
+    color: var(--text-dim) !important;
+    cursor: not-allowed;
+    animation: warnPulse 1.8s infinite;
+    border-color: rgba(255,210,63,0.3) !important;
+  }
+  @keyframes warnPulse {
+    0%, 100% { box-shadow: 0 0 0 1px rgba(255,210,63,0.2), 0 0 12px rgba(255,210,63,0.15); }
+    50%     { box-shadow: 0 0 0 1px rgba(255,210,63,0.5), 0 0 22px rgba(255,210,63,0.35); }
+  }
+
+  /* ─── UPLOAD MODAL ─── */
+  .upload-modal { position: fixed; inset: 0;
+    background: rgba(7, 8, 11, 0.88); backdrop-filter: blur(6px);
+    z-index: 9998; display: none;
+    align-items: center; justify-content: center; padding: 20px; }
+  .upload-modal.show { display: flex; }
+  .upload-modal-card { background: var(--panel);
+    border: 1px solid var(--border-strong); border-radius: 14px;
+    padding: 28px; max-width: 520px; width: 100%; text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.7); }
+  .modal-state { display: none; }
+  .modal-state.active { display: block; }
+  .modal-icon { font-size: 44px; margin-bottom: 12px; }
+  .modal-title { font-family: var(--mono); font-size: 14px; letter-spacing: 2.5px;
+    color: var(--silver); margin-bottom: 16px; font-weight: 700; }
+  .modal-msg { color: var(--text); font-size: 14.5px; line-height: 1.6;
+    margin-bottom: 18px; }
+  .file-list { background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 12px 14px; margin: 14px 0;
+    font-family: var(--mono); font-size: 12px; text-align: left;
+    color: var(--silver); }
+  .file-list .row { display: flex; justify-content: space-between;
+    align-items: center; padding: 4px 0; }
+  .file-list .row + .row { border-top: 1px dashed var(--border); margin-top: 4px; padding-top: 8px; }
+  .file-list .size { color: var(--text-dim); font-size: 11px; }
+  .file-list .check { color: var(--green); }
+  .modal-btns { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .modal-btns button { flex: 1; min-width: 140px; padding: 14px 16px;
+    font-size: 12px; letter-spacing: 1.5px; }
+  .btn-yes { background: linear-gradient(180deg, #0070ff, #0055cc);
+    color: #fff; border-color: rgba(255,255,255,0.15);
+    box-shadow: 0 4px 16px rgba(0, 112, 255, 0.3); }
+  .btn-yes:hover { transform: translateY(-1px);
+    box-shadow: 0 6px 22px rgba(0, 112, 255, 0.45); }
+  .btn-no { background: var(--panel-2); color: var(--text-dim);
+    border-color: var(--border-strong); }
+  .btn-no:hover { background: #1c2030; color: var(--text); }
+  .btn-tally { background: linear-gradient(180deg, #6ad1ff, #2891d4);
+    color: #04161f; border-color: rgba(255,255,255,0.15); }
+  .btn-tally:hover { transform: translateY(-1px);
+    box-shadow: 0 6px 22px rgba(106,209,255,0.35); }
+  .btn-retry { background: linear-gradient(180deg, #ffd23f, #c89500);
+    color: #2a1d00; border-color: rgba(255,255,255,0.15); }
+
+  /* Progress bar */
+  .progress-wrap { margin: 18px 0; }
+  .progress-bar { width: 100%; height: 10px;
+    background: var(--panel-2); border: 1px solid var(--border-strong);
+    border-radius: 5px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--dropbox), #4d9aff);
+    transition: width 0.25s ease;
+    box-shadow: 0 0 10px var(--dropbox); }
+  .progress-info { font-family: var(--mono); font-size: 11px;
+    color: var(--text-dim); margin-top: 8px;
+    display: flex; justify-content: space-between; }
+  .progress-info .pct { color: var(--accent); }
+
+  .err-detail { font-family: var(--mono); font-size: 11px;
+    color: var(--red); background: rgba(255,58,74,0.08);
+    border: 1px solid rgba(255,58,74,0.3); border-radius: 4px;
+    padding: 10px 12px; margin: 12px 0; text-align: left;
+    word-break: break-word; max-height: 140px; overflow-y: auto; }
+
+  .stats { display: flex; gap: 18px; margin-top: 14px;
+    padding-top: 14px; border-top: 1px solid var(--border);
+    font-family: var(--mono); font-size: 10.5px; color: var(--text-dim);
+    letter-spacing: 1px; flex-wrap: wrap; }
+  .stat { display: flex; gap: 6px; }
+  .stat-val { color: var(--silver); }
+
+  @media (max-width: 900px) {
+    body { padding: 8px; }
+    .console { padding: 14px; border-radius: 10px; }
+    .header { flex-direction: column; align-items: stretch; gap: 12px; }
+    .controls { justify-content: space-between; }
+    .controls .field { flex: 1; min-width: 90px; }
+    input[type="text"] { width: 100%; }
+    .timer { width: 100%; text-align: center; }
+    .status-wrap { width: 100%; justify-content: center; }
+    .brand-title { font-size: 15px; }
+    .buttons { flex-direction: column; }
+    button { width: 100%; min-width: 0; padding: 18px 20px; font-size: 14px; }
+    .warning { font-size: 13px; padding: 11px 14px; }
+    .stats { font-size: 9.5px; gap: 10px; }
+    .upload-modal-card { padding: 22px 18px; }
+    .modal-btns { flex-direction: column; }
+    .modal-btns button { width: 100%; }
+  /* ─── STEP OVERLAY (사전설문 / 영상 / 사후설문) ─── */
+  .step-overlay {
+    position: fixed; inset: 0;
+    background: var(--bg);
+    z-index: 9990;
+    display: none;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .step-overlay.show { display: flex; }
+  .step-head {
+    position: sticky; top: 0;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 16px 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px;
+    z-index: 2;
+  }
+  .step-progress {
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 11px;
+    color: var(--text-dim); letter-spacing: 1px;
+  }
+  .step-dots { display: flex; gap: 6px; }
+  .step-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--border-strong);
+  }
+  .step-dot.active { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .step-dot.done { background: var(--green); }
+  .step-title-txt {
+    font-size: 15px; font-weight: 700; color: var(--silver);
+  }
+  .step-body {
+    flex: 1;
+    display: flex; flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 40px;
+  }
+  .step-card {
+    width: 100%; max-width: 760px;
+  }
+  /* 설문 단계는 전체 화면 폭·높이를 꽉 채움 */
+  .step-card.fullscreen {
+    max-width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .step-card.fullscreen .step-intro { margin-bottom: 12px; }
+  .step-card.fullscreen .tally-frame-wrap {
+    flex: 1;
+    min-height: 70vh;
+  }
+  .step-card.fullscreen .tally-frame-wrap iframe {
+    height: 100%;
+    min-height: 70vh;
+  }
+  .step-intro {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .step-intro h2 {
+    font-size: 20px; color: #fff; margin: 0 0 8px;
+  }
+  .step-intro p {
+    color: var(--text-dim); font-size: 14px; line-height: 1.6; margin: 0;
+  }
+  .tally-frame-wrap {
+    background: #fff;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    overflow: hidden;
+    min-height: 480px;
+  }
+  .tally-frame-wrap iframe {
+    width: 100%; border: 0; display: block; min-height: 480px;
+  }
+  .video-wrap {
+    position: relative; width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px; overflow: hidden;
+  }
+  .video-wrap iframe, .video-wrap video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; border: 0;
+  }
+  .step-next-bar {
+    margin-top: 22px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .step-next-note {
+    font-size: 12.5px; color: var(--text-dim); text-align: center;
+    line-height: 1.6;
+  }
+  .btn-step-next {
+    font-family: var(--mono); font-weight: 700;
+    font-size: 13px; letter-spacing: 2px;
+    padding: 16px 36px; border-radius: 8px;
+    border: 1px solid transparent; cursor: pointer;
+    background: linear-gradient(180deg, #2ce69b, #1bb47a);
+    color: #04150d;
+    box-shadow: 0 0 0 1px rgba(44,230,155,0.3), 0 4px 16px rgba(44,230,155,0.25);
+    transition: all 0.15s;
+  }
+  .btn-step-next:hover { transform: translateY(-1px); }
+  .btn-step-next:disabled {
+    background: var(--panel-2); color: var(--text-dim);
+    cursor: not-allowed; box-shadow: none;
+    border-color: var(--border-strong);
+  }
+  .code-reminder {
+    background: linear-gradient(90deg, rgba(106,209,255,0.10), rgba(106,209,255,0.03));
+    border: 1px solid rgba(106,209,255,0.3);
+    border-radius: 8px; padding: 14px 18px;
+    margin-bottom: 18px; text-align: center;
+    font-size: 14px; color: var(--text);
+  }
+  .code-reminder b {
+    font-family: var(--mono); font-size: 22px;
+    color: var(--accent); letter-spacing: 4px;
+    display: block; margin-top: 6px;
+  }
+  @media (max-width: 640px) {
+    .step-head { padding: 12px 14px; }
+    .step-title-txt { font-size: 13px; }
+    .step-intro h2 { font-size: 17px; }
+    .btn-step-next { width: 100%; padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADING OVERLAY -->
+<div class="loading hidden" id="loadingOverlay">
+  <div class="loading-icon">⏳</div>
+  <div class="loading-title">SYSTEM INITIALIZING</div>
+  <div class="loading-msg">
+    녹화 준비 중입니다. 약 <strong>5~10초</strong><br>
+    모델 로딩 시간이 필요합니다.<br>
+    잠시만 기다려주세요.
+  </div>
+  <div class="loading-bar"><div class="loading-fill" id="loadingFill"></div></div>
+  <div class="loading-step" id="loadingStep">PREPARING…</div>
+</div>
+
+<div class="console">
+  <div class="header">
+    <div class="brand">
+      <div class="brand-mark">◈</div>
+      <div class="brand-text">
+        <div class="brand-title">20대 청년 사회인식 조사</div>
+        <div class="brand-sub">RESPONSE RECORDING CONSOLE · v3.0</div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="field pid-display-field">
+        <label for="pid">참여 코드</label>
+        <div class="pid-display-box" id="pidDisplayBox">
+          <div class="pid-display" id="pidDisplay">-----</div>
+          <button class="pid-edit-btn" id="pidEditBtn" type="button" title="코드 다시 보기">⧉ 코드</button>
+        </div>
+        <input type="hidden" id="pid" value="">
+      </div>
+      <div class="field">
+        <label>SESSION TIMER</label>
+        <div class="timer" id="timer">00:00</div>
+      </div>
+      <div class="field">
+        <label>STATUS</label>
+        <div class="status-wrap">
+          <div class="status-dot" id="statusDot"></div>
+          <span id="statusText">대기 중</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-guide">
+    <p class="task-main">
+      영상을 보고 떠오른 생각이나 감정을 카메라 앞에서 자유롭게 30초간 말씀해 주세요.
+      평소 대화하듯 몸짓이나 손동작을 자연스럽게 사용하셔도 됩니다.
+    </p>
+    <p class="task-sub">
+      원활한 동작 인식을 위해 노트북 화면으로부터 약 1m 거리를 유지하고,
+      두 손이 화면 안에 들어오는지 확인해 주세요.
+      또한 혼자 있는 조용한 공간에서 진행해 주시기를 권장합니다.
+    </p>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="canvas" width="1280" height="720"></canvas>
+    <video id="video" playsinline muted autoplay></video>
+    <div class="corner-tag corner-bl" id="trackTag">● 대기 중</div>
+    <div class="corner-tag corner-br" id="recIndicator">● STANDBY</div>
+  </div>
+
+  <div class="warning" id="warningBanner">
+    ⚠️ 거울을 보듯 화면 속 아바타 움직임 연습을 충분히 하시고 녹화버튼을 눌러주세요.
+  </div>
+  <div id="recordStepHint" style="display:none;margin:0 0 10px;padding:12px 16px;
+       background:linear-gradient(90deg,rgba(44,230,155,0.12),rgba(44,230,155,0.04));
+       border:1px solid rgba(44,230,155,0.4);border-left:3px solid var(--green);
+       border-radius:4px;font-size:13.5px;color:var(--green);font-weight:500;">
+    📍 준비되면 아래 <b>START SYNC</b> 버튼을 누르세요.
+    녹화가 끝나면 파일 저장 후 마지막 사후 설문으로 안내됩니다.
+  </div>
+
+  <div class="audio-section">
+    <div class="audio-header">
+      <span>◉ AUDIO INPUT LEVEL</span>
+      <span id="audioDb">— dB</span>
+    </div>
+    <div class="audio-bar">
+      <div class="audio-level" id="audioLevel"></div>
+      <div class="audio-peak" id="audioPeak" style="left:0%;"></div>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button class="btn-start" id="startBtn">▶ START SYNC</button>
+    <button class="btn-stop" id="stopBtn" disabled>■ FINISH &amp; SAVE</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span>SAMPLES</span><span class="stat-val" id="rowCount">0</span></div>
+    <div class="stat"><span>FPS</span><span class="stat-val" id="fpsTag">—</span></div>
+    <div class="stat"><span>MODE</span><span class="stat-val" id="modeTag">—</span></div>
+  </div>
+</div>
+
+<!-- CODE INPUT MODAL (Step 1) -->
+<div class="pid-modal" id="pidModal">
+  <div class="pid-card">
+    <span class="pid-step-badge">참여 코드 입력</span>
+    <h1>참여 코드를 입력하세요</h1>
+    <p class="pid-instructions">
+      <strong>사전 설문에서 만든 본인의 참여 코드</strong>를 입력해 주세요.
+    </p>
+
+    <div style="background:var(--panel-2);border:1px solid var(--border-strong);
+                border-radius:8px;padding:14px 16px;margin-bottom:16px;
+                text-align:left;font-size:13px;line-height:1.9;color:var(--text);">
+      <strong style="color:var(--silver)">참여 코드 만드는 법</strong><br>
+      <span style="color:var(--accent)">영문 이니셜 2자 + 전화번호 뒷자리 4자</span><br>
+      <span style="color:var(--text-dim)">
+        예) 이름이 '영희(Young&nbsp;Hee)' → 영문 이니셜 <b style="color:var(--silver)">YH</b><br>
+        전화번호 뒷자리가 1234 → 숫자 <b style="color:var(--silver)">1234</b><br>
+        ➡ 참여 코드 = <b style="color:var(--accent);font-family:var(--mono)">YH1234</b>
+      </span>
+    </div>
+
+    <div class="code-box" id="codeBox">
+      <input type="text" id="codeInput" maxlength="6" placeholder="YH1234"
+             autocomplete="off" autocapitalize="characters" spellcheck="false"
+             inputmode="text">
+    </div>
+
+    <div class="code-warn">
+      ⚠️ 반드시 <strong>사전 설문에 입력했던 코드와 똑같이</strong> 입력하세요.<br>
+      코드가 다르면 응답이 연결되지 않아 참여가 무효 처리됩니다.<br>
+      이 코드는 이어지는 <u>사후 설문에도 동일하게</u> 입력해야 합니다.
+    </div>
+
+    <div class="pid-error" id="pidError"></div>
+    <button class="btn-pid-confirm" id="btnPidConfirm" disabled>✓ 코드 확인 · 다음 단계로</button>
+
+    <small class="pid-footer">
+      코드 형식: 영문 2자 + 숫자 4자 (예: <code style="color:var(--silver)">YH1234</code>)<br>
+      대소문자는 구분하지 않습니다.
+    </small>
+
+    <div style="margin-top:18px;background:linear-gradient(90deg,rgba(255,210,63,0.14),rgba(255,210,63,0.05));
+                border:1px solid rgba(255,210,63,0.45);border-left:4px solid var(--yellow);
+                border-radius:6px;padding:15px 17px;text-align:left;
+                font-size:13.5px;line-height:1.75;color:var(--yellow);">
+      ⚠️ <strong style="color:#ffe27a;font-size:14.5px;">반드시 읽어주세요 — 파일 저장 안내</strong><br>
+      <span style="color:var(--text);">
+      녹화가 끝나면 브라우저가 <b style="color:#ffe27a;">파일 저장(다운로드)을 허용</b>할지
+      물어봅니다. 이때 <b style="color:#ffe27a;">반드시 '허용'</b>을 눌러야
+      파일이 저장되고 <u>사후 설문을 진행할 수 있습니다.</u><br>
+      저장되는 파일은 <b style="color:#ffe27a;">총 2개</b>입니다 —
+      <b>① 동영상 파일</b>과 <b>② CSV 파일</b>.<br>
+      녹화 후 <b style="color:#ffe27a;">2개 파일이 모두 저장되었는지 꼭 확인</b>해 주세요.
+      (사후 설문에서 2개 다 첨부해야 합니다.)
+      </span>
+    </div>
+
+    <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);
+                font-size:12px;color:var(--text-dim);line-height:1.7;text-align:left;">
+      🔒 <strong style="color:var(--silver)">개인정보 및 자료 이용 안내</strong><br>
+      본 녹화 영상에는 참가자의 <strong style="color:var(--silver)">실제 얼굴이 아닌
+      디지털 아바타</strong>가 기록되며, <strong style="color:var(--silver)">음성만 원음</strong>으로
+      저장됩니다. 본 코드는 개인정보를 일절 포함하지 않습니다.<br>
+      수집된 모든 자료는 <strong style="color:var(--silver)">오직 학술 연구 목적으로만
+      사용</strong>되며, <strong style="color:var(--silver)">그 외 어떠한 목적으로도
+      절대 사용되지 않습니다.</strong>
+    </div>
+  </div>
+</div>
+
+<!-- FILE SAVE NOTICE MODAL (코드 입력 후, 녹화 전 필수 확인) -->
+<div class="pid-modal" id="saveNoticeModal">
+  <div class="pid-card" style="border-color:var(--yellow);
+       box-shadow:0 0 80px rgba(255,210,63,0.18), 0 30px 60px rgba(0,0,0,0.7);">
+    <div style="font-size:46px;margin-bottom:14px;">⚠️</div>
+    <h1 style="color:#ffe27a;">녹화 전 꼭 확인하세요</h1>
+    <div style="background:var(--panel-2);border:1px solid rgba(255,210,63,0.4);
+                border-radius:10px;padding:20px;margin:18px 0;text-align:left;
+                font-size:15px;line-height:1.85;color:var(--text);">
+      녹화가 끝나면 파일 <b style="color:#ffe27a;">2개</b>가 자동으로 저장됩니다 —<br>
+      <b style="color:#ffe27a;">① 동영상 파일</b> &nbsp;+&nbsp; <b style="color:#ffe27a;">② CSV 파일</b><br><br>
+      브라우저가 <b style="color:#ffe27a;">파일 저장(다운로드)을 허용</b>할지
+      물어보면 <b style="color:#ffe27a;">반드시 '허용'</b>을 눌러주세요.<br><br>
+      <b style="color:#ffe27a;">2개 파일을 모두 저장</b>해야만
+      사후 설문을 진행하고 연구 참여를 마칠 수 있습니다.
+    </div>
+    <label style="display:flex;align-items:flex-start;gap:10px;text-align:left;
+                  font-size:14px;color:var(--text);cursor:pointer;padding:12px;
+                  border-radius:8px;background:var(--panel-2);margin-bottom:16px;">
+      <input type="checkbox" id="saveNoticeChk"
+             style="width:20px;height:20px;accent-color:var(--yellow);
+                    flex-shrink:0;cursor:pointer;margin-top:1px;">
+      <span>위 내용을 이해했으며, 파일 2개를 모두 저장하겠습니다.</span>
+    </label>
+    <button class="btn-pid-confirm" id="btnSaveNoticeOk" disabled
+            style="background:linear-gradient(180deg,#ffe27a,#f5c518);color:#1a1400;">
+      ✓ 확인했습니다 · 녹화 시작하기
+    </button>
+  </div>
+</div>
+
+<!-- STEP OVERLAY: 사전설문 / 자극영상 / 사후설문 -->
+<div class="step-overlay" id="stepOverlay">
+  <div class="step-head">
+    <div class="step-title-txt" id="stepTitle">STEP</div>
+    <div class="step-progress">
+      <span id="stepLabel">— / —</span>
+      <div class="step-dots">
+        <div class="step-dot" data-s="0"></div>
+        <div class="step-dot" data-s="1"></div>
+        <div class="step-dot" data-s="2"></div>
+        <div class="step-dot" data-s="3"></div>
+        <div class="step-dot" data-s="4"></div>
+      </div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="step-card">
+
+      <!-- 사후 설문 안내 (Tally 새 탭으로 이동) -->
+      <div class="step-pane" id="panePost" style="display:none;">
+        <div class="step-intro">
+          <div style="font-size:40px;margin-bottom:10px;">📝</div>
+          <h2>새 탭에서 사후 설문이 열렸습니다</h2>
+          <p>새로 열린 <b>사후 설문 탭</b>에서<br>
+             아래 내용을 진행해 주세요.</p>
+        </div>
+        <div class="code-reminder">
+          사전 설문과 <u>동일한</u> 참여 코드
+          <b id="postCodeEcho">------</b>
+        </div>
+        <div style="background:var(--panel-2);border:1px solid var(--border-strong);
+                    border-radius:10px;padding:16px;text-align:left;margin:0 auto 18px;
+                    max-width:520px;font-size:13px;color:var(--text);line-height:1.9;">
+          사후 설문 탭에서:
+          <ol style="margin:8px 0 0;padding-left:20px;">
+            <li>참여 코드 입력 (위 코드와 동일하게)</li>
+            <li><b>파일 첨부</b> 칸에 방금 저장된 2개 파일(영상 + CSV) 선택</li>
+            <li>문항 응답 후 <b>제출</b> → 연구 참여 완료 🙏</li>
+          </ol>
+        </div>
+        <div class="step-next-bar">
+          <div class="step-next-note">
+            혹시 새 탭이 열리지 않았다면 아래 버튼을 눌러주세요.
+          </div>
+          <button class="btn-step-next" id="btnOpenPost"
+                  style="background:var(--panel-2);color:var(--silver);border-color:var(--border-strong);">
+            사후 설문 다시 열기
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- UPLOAD MODAL (File Request 방식 - 만료 없음) -->
+<div class="upload-modal" id="uploadModal">
+  <div class="upload-modal-card">
+
+    <!-- 녹화 완료 → 사후 설문(파일 첨부 + 설문 한 폼)으로 안내 -->
+    <div class="modal-state active" data-state="confirm">
+      <div class="modal-icon">✅</div>
+      <div class="modal-title">녹화 완료 · 마지막 단계</div>
+      <div class="modal-msg">
+        아래 <strong>2개 파일</strong>이 기기에 저장되었습니다.<br>
+        이 파일을 <strong>사후 설문</strong>에서 첨부하시면 됩니다.
+      </div>
+      <div class="file-list" id="fileListConfirm"></div>
+
+      <div style="margin-top:18px;text-align:left;background:var(--panel-2);
+                  border:1px solid var(--border-strong);border-radius:10px;padding:16px;">
+        <div style="font-size:14px;font-weight:700;color:var(--silver);margin-bottom:10px;">
+          📝 사후 설문에서 할 일
+        </div>
+        <ol style="margin:0;padding-left:20px;font-size:13px;color:var(--text);line-height:1.9;">
+          <li>참여 코드
+            <b style="color:var(--accent);font-family:var(--mono)" id="pidEcho">------</b>
+            입력 (사전 설문과 <u>동일하게</u>)</li>
+          <li><b>파일 첨부</b> 칸에 방금 저장된
+            <b>2개 파일</b>(영상 + CSV) 선택</li>
+          <li>나머지 문항에 응답 후 <b>제출</b></li>
+        </ol>
+      </div>
+
+      <div class="modal-btns" style="margin-top:16px;">
+        <button class="btn-tally" id="btnGoTally">📝 사후 설문 열기 · 파일 첨부하고 제출</button>
+      </div>
+      <div class="modal-btns" style="margin-top:10px;">
+        <button class="btn-no" id="btnRetake">🔄 마음에 안 들어요 · 다시 찍기</button>
+      </div>
+
+      <div class="modal-msg" style="font-size:12px;color:var(--text-dim);margin-top:14px;line-height:1.6;">
+        다시 찍으신 경우, 사후 설문에는 <b>가장 마지막에 저장된</b> 2개 파일을 첨부해 주세요.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MediaPipe -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3/camera_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3/drawing_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic@0.5/holistic.js" crossorigin="anonymous"></script>
+
+<script>
+// ╔══════════════════════════════════════════════════════════════════╗
+// ║   연구자 설정 (CONFIG) - 아래 두 개만 본인 값으로 교체하세요        ║
+// ╚══════════════════════════════════════════════════════════════════╝
+const CONFIG = {
+  // [필수] Tally 사후 설문 링크 — 파일 업로드 필드가 포함된 폼.
+  //   사전 설문(영상 시청 포함)은 Tally에서 완료 후 이 페이지로 옴.
+  //   사후 설문에 '파일 업로드' 필드를 추가해두면, 참가자가 녹화 후
+  //   저장된 영상·CSV를 이 폼에서 첨부 → 응답과 함께 익명 수집됩니다.
+  tallyPostUrl: 'https://tally.so/r/BzjGAY'
+};
+// ╔══════════════════════════════════════════════════════════════════╗
+
+// ─── DOM ───
+const $ = (id) => document.getElementById(id);
+const canvas = $('canvas'), ctx = canvas.getContext('2d'), video = $('video');
+const pidInput = $('pid'), timerEl = $('timer');
+const audioLevelEl = $('audioLevel'), audioPeakEl = $('audioPeak'), audioDbEl = $('audioDb');
+const startBtn = $('startBtn'), stopBtn = $('stopBtn');
+const statusDot = $('statusDot'), statusText = $('statusText');
+const trackTag = $('trackTag'), recIndicator = $('recIndicator');
+const rowCountEl = $('rowCount'), fpsTag = $('fpsTag'), modeTag = $('modeTag');
+const loadingOverlay = $('loadingOverlay'), loadingFill = $('loadingFill'), loadingStep = $('loadingStep');
+const uploadModal = $('uploadModal');
+const pidModal = $('pidModal');
+const codeInput = $('codeInput');
+const pidDisplay = $('pidDisplay');
+const pidDisplayBox = $('pidDisplayBox');
+const pidEditBtn = $('pidEditBtn');
+const pidError = $('pidError');
+
+// Platform
+const ua = navigator.userAgent;
+const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/.test(ua);
+const isMobile = isIOS || isAndroid || /Mobi/.test(ua);
+const useLightModel = isMobile;
+modeTag.textContent = useLightModel ? 'LITE' : 'FULL';
+
+// State
+let isRecording = false, mediaRecorder = null, recordedChunks = [];
+let audioStream = null, videoStream = null;
+let audioContext = null, analyser = null, audioDataArray = null;
+let startTime = 0, timerInterval = null;
+let frameCount = 0, lastFpsTime = performance.now(), lastFpsFrames = 0;
+let peakLevel = 0;
+let lastFiles = []; // [{blob, name, size}]
+let secondBuffer = { Left: [], Right: [] };
+let shoulderBuffer = [], csvRows = [], lastSecondMark = 0, recordingDatetime = '';
+const FINGER_TIPS = [4, 8, 12, 16, 20];
+
+const segCanvas = document.createElement('canvas');
+segCanvas.width = 1280; segCanvas.height = 720;
+const segCtx = segCanvas.getContext('2d');
+
+// ═══ ONE EURO FILTER ═══
+class OneEuroFilter {
+  constructor(mincutoff = 1.0, beta = 0.007, dcutoff = 1.0) {
+    this.mincutoff = mincutoff; this.beta = beta; this.dcutoff = dcutoff;
+    this.xPrev = null; this.dxPrev = 0; this.tPrev = null;
+  }
+  alpha(cutoff, freq) { const tau = 1/(2*Math.PI*cutoff), te = 1/freq; return 1/(1+tau/te); }
+  filter(x, t) {
+    if (this.tPrev === null) { this.xPrev = x; this.tPrev = t; return x; }
+    const dt = Math.max(0.001, t - this.tPrev), freq = 1/dt;
+    const dx = (x - this.xPrev) * freq;
+    const aD = this.alpha(this.dcutoff, freq);
+    const edx = aD*dx + (1-aD)*this.dxPrev;
+    const cutoff = this.mincutoff + this.beta * Math.abs(edx);
+    const a = this.alpha(cutoff, freq);
+    const result = a*x + (1-a)*this.xPrev;
+    this.xPrev = result; this.dxPrev = edx; this.tPrev = t;
+    return result;
+  }
+}
+class LandmarkSmoother {
+  constructor(mincutoff=1.0, beta=0.007) { this.filters=[]; this.mincutoff=mincutoff; this.beta=beta; }
+  smooth(landmarks, t) {
+    if (!landmarks) return null;
+    if (this.filters.length !== landmarks.length) {
+      this.filters = landmarks.map(() => ({
+        x: new OneEuroFilter(this.mincutoff, this.beta),
+        y: new OneEuroFilter(this.mincutoff, this.beta),
+        z: new OneEuroFilter(this.mincutoff, this.beta)
+      }));
+    }
+    return landmarks.map((lm,i) => ({
+      x: this.filters[i].x.filter(lm.x, t),
+      y: this.filters[i].y.filter(lm.y, t),
+      z: this.filters[i].z.filter(lm.z||0, t),
+      visibility: lm.visibility
+    }));
+  }
+}
+const poseSmoother = new LandmarkSmoother(0.8, 0.005);
+const faceSmoother = new LandmarkSmoother(0.5, 0.003);
+const leftHandSmoother = new LandmarkSmoother(1.0, 0.012);
+const rightHandSmoother = new LandmarkSmoother(1.0, 0.012);
+
+class HandHold {
+  constructor(maxHold=8) { this.last=null; this.lostCount=0; this.maxHold=maxHold; }
+  update(lm) {
+    if (lm) { this.last=lm; this.lostCount=0; return {lm, held:false}; }
+    if (this.last && this.lostCount<this.maxHold) { this.lostCount++; return {lm:this.last, held:true}; }
+    this.last=null; return {lm:null, held:false};
+  }
+}
+const leftHandHold = new HandHold(8), rightHandHold = new HandHold(8);
+
+const dist2 = (a,b) => Math.hypot(a.x-b.x, a.y-b.y);
+const dist3 = (a,b) => Math.hypot(a.x-b.x, a.y-b.y, (a.z||0)-(b.z||0));
+
+// ═══ MediaPipe ═══
+const holistic = new Holistic({
+  locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/holistic@0.5/${file}`
+});
+holistic.setOptions({
+  modelComplexity: useLightModel ? 0 : 1,
+  smoothLandmarks: true,
+  enableSegmentation: !useLightModel,
+  smoothSegmentation: true,
+  refineFaceLandmarks: true,
+  minDetectionConfidence: 0.6,
+  minTrackingConfidence: 0.5
+});
+holistic.onResults(onResults);
+
+function onResults(results) {
+  frameCount++;
+  const now = performance.now(), t = now/1000;
+  if (now - lastFpsTime >= 500) {
+    const fps = ((frameCount - lastFpsFrames) * 1000) / (now - lastFpsTime);
+    fpsTag.textContent = fps.toFixed(1);
+    lastFpsTime = now; lastFpsFrames = frameCount;
+  }
+
+  ctx.save();
+  ctx.fillStyle = '#06070a';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  const vg = ctx.createRadialGradient(canvas.width/2,canvas.height/2,canvas.height*0.35,
+                                       canvas.width/2,canvas.height/2,canvas.height*0.85);
+  vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,0.55)');
+  ctx.fillStyle = vg; ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.translate(canvas.width, 0); ctx.scale(-1, 1);
+
+  if (results.segmentationMask) drawBodySilhouette(results.segmentationMask);
+
+  const pose = poseSmoother.smooth(results.poseLandmarks, t);
+  const face = faceSmoother.smooth(results.faceLandmarks, t);
+  const lhRaw = leftHandSmoother.smooth(results.leftHandLandmarks, t);
+  const rhRaw = rightHandSmoother.smooth(results.rightHandLandmarks, t);
+  const lhHold = leftHandHold.update(lhRaw), rhHold = rightHandHold.update(rhRaw);
+
+  let shoulderW = 0.2;
+  if (pose && pose[11] && pose[12]) {
+    if ((pose[11].visibility??1)>0.4 && (pose[12].visibility??1)>0.4) {
+      shoulderW = dist2(pose[11], pose[12]);
+    }
+  }
+  const p = computeProportions(shoulderW);
+
+  // Hair removed (v4) — looked detached. Segmentation silhouette already shows
+  // real hair shape on desktop; on mobile the clean face avatar reads better.
+  if (pose) drawBody(pose, p);
+  if (face) drawFace(face, p);
+  if (lhHold.lm) drawHand(lhHold.lm, p, lhHold.held);
+  if (rhHold.lm) drawHand(rhHold.lm, p, rhHold.held);
+
+  ctx.restore();
+
+  const ok = !!(pose && face);
+  trackTag.textContent = ok ? '● 인식됨' : '○ 대기 중';
+  trackTag.style.color = ok ? 'var(--green)' : 'var(--text-dim)';
+
+  if (isRecording) collectData(lhHold.lm, rhHold.lm, shoulderW, lhHold.held, rhHold.held);
+}
+
+function computeProportions(sw) {
+  const px = sw * canvas.width;
+  const k = Math.max(0.6, Math.min(1.6, px/280));
+  return { boneArm:22*k, boneForearm:18*k, boneTorso:28*k, boneThigh:26*k,
+    boneShin:20*k, boneNeck:22*k, boneHand:9*k,
+    jointBig:14*k, jointMid:11*k, jointSmall:7*k,
+    handJoint:5*k, fingerTip:6*k, k };
+}
+
+function drawBodySilhouette(mask) {
+  segCtx.save();
+  segCtx.clearRect(0,0,segCanvas.width,segCanvas.height);
+  segCtx.drawImage(mask, 0,0, segCanvas.width, segCanvas.height);
+  segCtx.globalCompositeOperation = 'source-in';
+  const g = segCtx.createLinearGradient(0,0,0,segCanvas.height);
+  g.addColorStop(0,'rgba(150,170,200,0.32)');
+  g.addColorStop(1,'rgba(100,115,145,0.22)');
+  segCtx.fillStyle = g;
+  segCtx.fillRect(0,0,segCanvas.width,segCanvas.height);
+  segCtx.restore();
+  ctx.drawImage(segCanvas, 0, 0, canvas.width, canvas.height);
+}
+
+function drawFace(face, p) {
+  if (typeof FACEMESH_TESSELATION !== 'undefined') {
+    drawConnectors(ctx, face, FACEMESH_TESSELATION, { color:'rgba(200,215,235,0.16)', lineWidth:0.4 });
+  }
+  if (typeof FACEMESH_FACE_OVAL !== 'undefined') {
+    ctx.save();
+    ctx.beginPath();
+    const oval = [10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109,10];
+    for (let i=0; i<oval.length; i++) {
+      const lm = face[oval[i]]; if(!lm) continue;
+      const x = lm.x*canvas.width, y = lm.y*canvas.height;
+      i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(210,200,195,0.18)';
+    ctx.fill();
+    ctx.restore();
+    drawConnectors(ctx, face, FACEMESH_FACE_OVAL, { color:'rgba(230,232,240,0.7)', lineWidth:1.4 });
+  }
+  if (typeof FACEMESH_LEFT_EYEBROW !== 'undefined') drawConnectors(ctx, face, FACEMESH_LEFT_EYEBROW, { color:'rgba(220,225,240,0.7)', lineWidth:1.4 });
+  if (typeof FACEMESH_RIGHT_EYEBROW !== 'undefined') drawConnectors(ctx, face, FACEMESH_RIGHT_EYEBROW, { color:'rgba(220,225,240,0.7)', lineWidth:1.4 });
+  drawHumanEye(face, 33, 133, 159, 145, 468);
+  drawHumanEye(face, 263, 362, 386, 374, 473);
+  if (typeof FACEMESH_LIPS !== 'undefined') {
+    drawConnectors(ctx, face, FACEMESH_LIPS, { color:'rgba(255,255,255,0.98)', lineWidth:2.6 });
+  }
+}
+
+function drawHumanEye(face, L, R, T, B, I) {
+  const lL = face[L], lR = face[R], lT = face[T], lB = face[B];
+  if (!lL||!lR||!lT||!lB) return;
+  const w = canvas.width, h = canvas.height;
+  const cx = (lL.x+lR.x)/2*w, cy = (lT.y+lB.y)/2*h;
+  const ww = Math.abs(lL.x-lR.x)*w, hh = Math.abs(lT.y-lB.y)*h;
+  const ear = hh/Math.max(1,ww);
+  if (ear > 0.13) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, ww*0.52, Math.max(hh*0.62, ww*0.18), 0, 0, 2*Math.PI);
+    ctx.fillStyle = 'rgba(252,253,255,0.96)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(70,75,90,0.8)'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.clip();
+    const iris = face[I];
+    if (iris) {
+      const ix = iris.x*w, iy = iris.y*h;
+      const ir = Math.max(hh*0.55, ww*0.18);
+      const ig = ctx.createRadialGradient(ix-ir*0.25, iy-ir*0.25, 1, ix, iy, ir);
+      ig.addColorStop(0,'#7e8aa3'); ig.addColorStop(0.6,'#3e4a63'); ig.addColorStop(1,'#1a2030');
+      ctx.fillStyle = ig;
+      ctx.beginPath(); ctx.arc(ix,iy,ir,0,2*Math.PI); ctx.fill();
+      ctx.fillStyle = '#000';
+      ctx.beginPath(); ctx.arc(ix,iy,ir*0.38,0,2*Math.PI); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.beginPath(); ctx.arc(ix-ir*0.3, iy-ir*0.35, ir*0.18, 0, 2*Math.PI); ctx.fill();
+    }
+    ctx.restore();
+  } else {
+    ctx.strokeStyle = 'rgba(230,235,245,0.95)'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(lL.x*w, cy);
+    ctx.quadraticCurveTo(cx, cy + Math.max(2, hh*0.4), lR.x*w, cy);
+    ctx.stroke();
+  }
+}
+
+function drawBody(lm, p) {
+  const w = canvas.width, h = canvas.height;
+  const bones = [
+    [11,13,p.boneArm],[13,15,p.boneForearm],[12,14,p.boneArm],[14,16,p.boneForearm],
+    [11,12,p.boneTorso],[11,23,p.boneTorso],[12,24,p.boneTorso],[23,24,p.boneTorso],
+    [23,25,p.boneThigh],[25,27,p.boneShin],[24,26,p.boneThigh],[26,28,p.boneShin],
+    [27,31,p.boneHand],[28,32,p.boneHand]
+  ];
+  ctx.lineCap = 'round';
+  for (const [a,b,t] of bones) {
+    const p1=lm[a], p2=lm[b];
+    if (!p1||!p2) continue;
+    if ((p1.visibility??1)<0.25 || (p2.visibility??1)<0.25) continue;
+    drawBone(p1.x*w, p1.y*h, p2.x*w, p2.y*h, t);
+  }
+  const ls=lm[11], rs=lm[12];
+  if (ls && rs && (ls.visibility??1)>0.25 && (rs.visibility??1)>0.25) {
+    const cx=(ls.x+rs.x)/2*w, cy=(ls.y+rs.y)/2*h;
+    const sw=Math.abs(ls.x-rs.x)*w;
+    const neckLen = sw*0.30, neckTopY = cy - neckLen;
+    drawBone(cx, cy, cx, neckTopY, p.boneNeck);
+    drawJoint(cx, neckTopY, p.jointMid*1.2);
+  }
+  const J = [[11,p.jointBig],[12,p.jointBig],[13,p.jointMid],[14,p.jointMid],
+             [15,p.jointBig*0.9],[16,p.jointBig*0.9],[23,p.jointBig],[24,p.jointBig],
+             [25,p.jointMid],[26,p.jointMid],[27,p.jointSmall*1.2],[28,p.jointSmall*1.2]];
+  for (const [i,r] of J) {
+    const lmp=lm[i]; if (!lmp||(lmp.visibility??1)<0.25) continue;
+    drawJoint(lmp.x*w, lmp.y*h, r);
+  }
+}
+
+function drawHand(lm, p, isHeld) {
+  const w = canvas.width, h = canvas.height;
+  const HC = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],
+              [5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],
+              [13,17],[17,18],[18,19],[19,20],[0,17]];
+  ctx.save();
+  if (isHeld) ctx.globalAlpha = 0.75;
+  for (const [a,b] of HC) drawBone(lm[a].x*w, lm[a].y*h, lm[b].x*w, lm[b].y*h, p.boneHand);
+  for (let i=0; i<lm.length; i++) {
+    const r = (i===0) ? p.boneHand : (FINGER_TIPS.includes(i) ? p.fingerTip : p.handJoint);
+    drawJoint(lm[i].x*w, lm[i].y*h, r);
+  }
+  ctx.restore();
+}
+
+function drawBone(x1,y1,x2,y2,th=20) {
+  ctx.strokeStyle = 'rgba(20,25,38,0.85)'; ctx.lineWidth = th+4;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  ctx.strokeStyle = '#5a6276'; ctx.lineWidth = th+1;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  const len = Math.hypot(x2-x1, y2-y1) || 1;
+  const nx = -(y2-y1)/len, ny = (x2-x1)/len, off = th*0.35;
+  const grad = ctx.createLinearGradient(x1+nx*off, y1+ny*off, x1-nx*off, y1-ny*off);
+  grad.addColorStop(0,'#9aa2b6'); grad.addColorStop(0.4,'#e8ecf5');
+  grad.addColorStop(0.6,'#ffffff'); grad.addColorStop(1,'#8c93a8');
+  ctx.strokeStyle = grad; ctx.lineWidth = th;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+  ctx.lineWidth = Math.max(1, th*0.18);
+  ctx.beginPath();
+  ctx.moveTo(x1+nx*th*0.18, y1+ny*th*0.18);
+  ctx.lineTo(x2+nx*th*0.18, y2+ny*th*0.18);
+  ctx.stroke();
+}
+
+function drawJoint(x,y,r) {
+  ctx.fillStyle = 'rgba(15,18,28,0.85)';
+  ctx.beginPath(); ctx.arc(x,y,r+2.5,0,2*Math.PI); ctx.fill();
+  const g = ctx.createRadialGradient(x-r*0.35, y-r*0.4, 1, x, y, r*1.1);
+  g.addColorStop(0,'#ffffff'); g.addColorStop(0.4,'#d6dae4');
+  g.addColorStop(0.85,'#8a92a4'); g.addColorStop(1,'#5a6072');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(x,y,r,0,2*Math.PI); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.55)';
+  ctx.beginPath(); ctx.arc(x-r*0.4, y-r*0.45, r*0.32, 0, 2*Math.PI); ctx.fill();
+}
+
+// ═══ DATA ═══
+function collectData(lh, rh, sw, lHeld, rHeld) {
+  const el = (performance.now() - startTime) / 1000;
+  if (lh && !lHeld) secondBuffer.Left.push({ lm: lh, t: el });
+  if (rh && !rHeld) secondBuffer.Right.push({ lm: rh, t: el });
+  if (sw > 0) shoulderBuffer.push(sw);
+  const sec = Math.floor(el);
+  if (sec > lastSecondMark) { flushSecond(lastSecondMark); lastSecondMark = sec; }
+}
+
+function flushSecond(sec) {
+  const pid = (pidInput.value || 'P_XX').trim();
+  const avgSw = shoulderBuffer.length
+    ? shoulderBuffer.reduce((a,b)=>a+b,0)/shoulderBuffer.length : 0;
+  shoulderBuffer = [];
+  for (const side of ['Left','Right']) {
+    const frames = secondBuffer[side];
+    let speed='NA', expansion='NA', speedNorm='NA', expansionNorm='NA';
+    if (frames.length >= 1) {
+      let expSum = 0;
+      for (const f of frames) {
+        let a = 0;
+        for (const tip of FINGER_TIPS) a += dist3(f.lm[0], f.lm[tip]);
+        expSum += a / FINGER_TIPS.length;
+      }
+      const expVal = expSum / frames.length;
+      expansion = expVal.toFixed(6);
+      let s = 0;
+      for (let i=1; i<frames.length; i++) s += dist2(frames[i-1].lm[0], frames[i].lm[0]);
+      speed = s.toFixed(6);
+      if (avgSw > 0) {
+        speedNorm = (s/avgSw).toFixed(6);
+        expansionNorm = (expVal/avgSw).toFixed(6);
+      }
+    }
+    csvRows.push({ pid, datetime:recordingDatetime, time:sec, side,
+      frameCount:frames.length, speed, expansion,
+      shoulderWidth: avgSw>0 ? avgSw.toFixed(6) : 'NA',
+      speedNorm, expansionNorm });
+  }
+  secondBuffer = { Left:[], Right:[] };
+  rowCountEl.textContent = csvRows.length;
+}
+
+// ═══ AUDIO ═══
+function setupAudioMeter(stream) {
+  audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  const src = audioContext.createMediaStreamSource(stream);
+  analyser = audioContext.createAnalyser();
+  analyser.fftSize = 512;
+  analyser.smoothingTimeConstant = 0.7;
+  src.connect(analyser);
+  audioDataArray = new Uint8Array(analyser.frequencyBinCount);
+  loopAudio();
+}
+function loopAudio() {
+  if (!analyser) return;
+  analyser.getByteFrequencyData(audioDataArray);
+  let sum=0; for (let i=0; i<audioDataArray.length; i++) sum += audioDataArray[i];
+  const avg = sum/audioDataArray.length;
+  const pct = Math.min(100, Math.max(0, (avg/110)*100));
+  audioLevelEl.style.width = pct + '%';
+  peakLevel = pct > peakLevel ? pct : Math.max(0, peakLevel - 0.8);
+  audioPeakEl.style.left = peakLevel + '%';
+  const db = avg > 0 ? (20*Math.log10(avg/255)).toFixed(0) : '-∞';
+  audioDbEl.textContent = `${db==='-∞'?'-∞':db} dB`;
+  requestAnimationFrame(loopAudio);
+}
+
+// ═══ INIT ═══
+// 페이지 시작 — 카메라/모델 로딩 없이 바로 STEP 1(코드 발급)부터.
+// 사전설문·영상이 끝나고 녹화 단계에 진입할 때 비로소 initCamera() 호출.
+function startFlow() {
+  loadingOverlay.classList.add('hidden');
+  showPidModal();   // STEP 1: 참여 코드 발급
+}
+
+let cameraReady = false;
+let cameraInitStarted = false;
+async function initCamera() {
+  if (cameraInitStarted) return;
+  cameraInitStarted = true;
+  loadingOverlay.classList.remove('hidden');
+  try {
+    updateLoading(10, '카메라·마이크 권한 요청 중…');
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' },
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false }
+    });
+    videoStream = new MediaStream(stream.getVideoTracks());
+    audioStream = new MediaStream(stream.getAudioTracks());
+    video.srcObject = videoStream;
+    await video.play();
+    updateLoading(30, '오디오 시스템 초기화 중…');
+    setupAudioMeter(audioStream);
+    updateLoading(50, 'MediaPipe Holistic 모델 다운로드 중…');
+    await new Promise(r => setTimeout(r, 200));
+    await holistic.initialize?.();
+    updateLoading(80, '모델 메모리 로드 중…');
+    runInferenceLoop();
+    updateLoading(100, '준비 완료');
+    setTimeout(() => {
+      loadingOverlay.classList.add('hidden');
+      statusDot.classList.add('ready');
+      statusText.textContent = 'READY';
+      cameraReady = true;
+    }, 500);
+  } catch (err) {
+    console.error(err);
+    updateLoading(0, '❌ 오류: ' + (err.message || err.name));
+    loadingOverlay.querySelector('.loading-msg').innerHTML =
+      `<span style="color:var(--red)">카메라/마이크 접근에 실패했습니다.</span><br><br>` +
+      `${err.message}<br><br><span style="font-size:13px;color:var(--text-dim)">` +
+      `· HTTPS 환경에서 열어야 합니다.<br>· 카메라/마이크 권한을 허용해주세요.<br>· 페이지를 새로고침해보세요.</span>`;
+    loadingOverlay.querySelector('.loading-icon').textContent = '⚠️';
+    loadingOverlay.querySelector('.loading-icon').style.animation = 'none';
+  }
+}
+function updateLoading(pct, msg) { loadingFill.style.width = pct+'%'; loadingStep.textContent = msg; }
+async function runInferenceLoop() {
+  let busy=false;
+  const tick = async () => {
+    if (!busy && video.readyState >= 2) {
+      busy=true; try { await holistic.send({image:video}); } catch(e){} busy=false;
+    }
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+// ═══ RECORDING ═══
+function getBestMimeType() {
+  const cand = isIOS
+    ? ['video/mp4;codecs=h264,aac','video/mp4','video/webm']
+    : ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'];
+  for (const m of cand) {
+    if (typeof MediaRecorder!=='undefined' && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
+  }
+  return '';
+}
+const extFor = (m) => m.includes('mp4') ? 'mp4' : 'webm';
+const fmtISO = (d) => { const z=n=>String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`; };
+const fmtFile = (d) => { const z=n=>String(n).padStart(2,'0');
+  return `${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}`; };
+
+function startRecording() {
+  const pid = (pidInput.value || '').trim();
+  if (!pid) { alert('먼저 참여 코드를 발급·저장해주세요.'); return; }
+  if (!audioStream) { alert('오디오 스트림이 준비되지 않았습니다.'); return; }
+  recordedChunks = []; csvRows = [];
+  secondBuffer = { Left:[], Right:[] }; shoulderBuffer = [];
+  lastSecondMark = 0; startTime = performance.now();
+  const dt = new Date(); recordingDatetime = fmtISO(dt);
+  // 캡처 프레임레이트: 데스크톱 30fps 명시 고정 (동작 분석 매끄러움의 핵심).
+  // 모바일은 발열·성능 안정성을 위해 24fps 목표로 보수적으로 설정.
+  const captureFps = isMobile ? 24 : 30;
+  const cs = canvas.captureStream(captureFps);
+  const combined = new MediaStream([...cs.getVideoTracks(), ...audioStream.getAudioTracks()]);
+  const mime = getBestMimeType();
+  try {
+    mediaRecorder = new MediaRecorder(combined, {
+      mimeType: mime || undefined,
+      // 아바타는 단색 도형이라 과한 비트레이트는 무의미.
+      // 데스크톱 4Mbps = 30fps를 안정적으로 받치는 최적점, 모바일 2Mbps 유지.
+      videoBitsPerSecond: isMobile ? 2_000_000 : 4_000_000
+    });
+  } catch (e) {
+    alert('이 브라우저에서는 녹화가 지원되지 않습니다.\n' + e.message);
+    return;
+  }
+  mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size>0) recordedChunks.push(e.data); };
+  mediaRecorder.onstop = () => onMediaStopped(pid, dt, mime);
+  mediaRecorder.start(1000);
+  isRecording = true;
+  startBtn.classList.add('recording'); startBtn.textContent = '● RECORDING';
+  stopBtn.disabled = false; stopBtn.classList.add('armed');
+  pidInput.disabled = true;
+  pidEditBtn.disabled = true;
+  statusDot.classList.remove('ready'); statusDot.classList.add('live');
+  statusText.textContent = 'RECORDING';
+  recIndicator.textContent = '● REC'; recIndicator.style.color = 'var(--red)';
+  timerInterval = setInterval(() => {
+    const s = Math.floor((performance.now()-startTime)/1000);
+    timerEl.textContent = `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+  }, 200);
+}
+
+function stopRecording() {
+  if (!isRecording) return;
+  flushSecond(lastSecondMark);
+  isRecording = false; clearInterval(timerInterval);
+  startBtn.classList.remove('recording'); startBtn.textContent = '▶ START SYNC';
+  stopBtn.disabled = true; stopBtn.classList.remove('armed');
+  pidInput.disabled = false;
+  pidEditBtn.disabled = false;
+  statusDot.classList.remove('live'); statusDot.classList.add('ready');
+  statusText.textContent = 'READY';
+  recIndicator.textContent = '● STANDBY'; recIndicator.style.color = '';
+  try { mediaRecorder.stop(); } catch(e) { console.error(e); }
+}
+
+async function onMediaStopped(pid, dt, mime) {
+  const ext = extFor(mime), dtF = fmtFile(dt);
+  const videoName = `${pid}_${dtF}.${ext}`, csvName = `${pid}_${dtF}.csv`;
+  const videoBlob = new Blob(recordedChunks, { type: mime.split(';')[0] || 'video/webm' });
+  const header = 'Participant_ID,Recording_Datetime,Time_Sec,Side,Frame_Count,Speed,Expansion,Shoulder_Width,Speed_Norm,Expansion_Norm\n';
+  const body = csvRows.map(r =>
+    `${r.pid},${r.datetime},${r.time},${r.side},${r.frameCount},${r.speed},${r.expansion},${r.shoulderWidth},${r.speedNorm},${r.expansionNorm}`
+  ).join('\n');
+  const csvBlob = new Blob(['\uFEFF' + header + body], { type: 'text/csv;charset=utf-8' });
+
+  lastFiles = [
+    { blob: videoBlob, name: videoName, size: videoBlob.size },
+    { blob: csvBlob,   name: csvName,   size: csvBlob.size }
+  ];
+
+  // 1) ALWAYS save locally first
+  await saveFileLocal(videoBlob, videoName);
+  await new Promise(r => setTimeout(r, 400));
+  await saveFileLocal(csvBlob, csvName);
+
+  // 2) Show upload confirmation modal
+  showUploadConfirm();
+}
+
+// ═══ LOCAL SAVE ═══
+async function saveFileLocal(blob, filename) {
+  if (isIOS && navigator.canShare) {
+    try {
+      const f = new File([blob], filename, { type: blob.type });
+      if (navigator.canShare({ files: [f] })) {
+        await navigator.share({ files: [f], title: filename });
+        return;
+      }
+    } catch(e) { /* fall through */ }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.style.display = 'none';
+  document.body.appendChild(a); a.click();
+  await new Promise(r => setTimeout(r, 150));
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+
+// ═══ 녹화 완료 → 사후 설문 안내 ═══
+function showUploadConfirm() {
+  const listHtml = lastFiles.map(f =>
+    `<div class="row"><span>${f.name}</span><span class="size">${formatSize(f.size)}</span></div>`
+  ).join('');
+  const pid = (pidInput.value || '------').trim();
+  $('fileListConfirm').innerHTML = listHtml;
+  $('pidEcho').textContent = pid;
+  uploadModal.classList.add('show');
+}
+function formatSize(b) {
+  if (b < 1024) return b + ' B';
+  if (b < 1024*1024) return (b/1024).toFixed(1) + ' KB';
+  return (b/1024/1024).toFixed(1) + ' MB';
+}
+
+function openTallySurvey() {
+  // 버튼 한 번으로 바로 Tally 사후 설문을 새 탭에서 연다.
+  // (중간 안내 화면 없이 곧장 연결)
+  window.open(CONFIG.tallyPostUrl, '_blank', 'noopener');
+  uploadModal.classList.remove('show');
+  // 현재 탭에는 완료 안내 화면을 표시 (참가자가 새 탭에서 설문 진행)
+  goToStep('post');
+}
+
+function retakeRecording() {
+  // 다시 찍기: 완료 모달을 닫고 녹화 화면으로 복귀.
+  // 다음 START 클릭 시 recordedChunks·csvRows가 자동 초기화되어
+  // 직전 녹화는 폐기되고 새로 녹화됨.
+  uploadModal.classList.remove('show');
+  lastFiles = [];
+  statusText.textContent = 'READY';
+  statusDot.classList.remove('live'); statusDot.classList.add('ready');
+  recIndicator.textContent = '● STANDBY'; recIndicator.style.color = '';
+  // 녹화 콘솔로 스크롤 + 안내 환기
+  const hint = $('recordStepHint');
+  if (hint) hint.style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ═══ CODE INPUT (Step 1) ═══
+// 참가자가 사전 설문에서 직접 만든 코드(이니셜2+숫자4)를 입력.
+// 형식: 영문 2자 + 숫자 4자 = 총 6자 (예: HK2580)
+const CODE_REGEX = /^[A-Z]{2}[0-9]{4}$/;
+
+function normalizeCodeInput(raw) {
+  // 공백 제거 + 대문자화. (하이픈 등은 제거)
+  return (raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+function showPidModal() {
+  pidError.textContent = '';
+  // 이미 확정된 코드가 있으면 다시 보여주되 수정 가능
+  codeInput.value = pidInput.value || '';
+  validateCodeField();
+  pidModal.classList.add('show');
+  setTimeout(() => codeInput.focus(), 120);
+}
+
+function validateCodeField() {
+  const v = normalizeCodeInput(codeInput.value);
+  const ok = CODE_REGEX.test(v);
+  $('btnPidConfirm').disabled = !ok;
+  return ok;
+}
+
+function confirmCodeSaved() {
+  const v = normalizeCodeInput(codeInput.value);
+  if (!CODE_REGEX.test(v)) {
+    showPidErrorMsg('형식이 올바르지 않습니다. 영문 2자 + 숫자 4자 (예: HK2580)');
+    return;
+  }
+  pidInput.value = v;
+  pidDisplay.textContent = v;
+  pidDisplay.classList.add('set');
+  pidDisplayBox.classList.add('set');
+  startBtn.disabled = false;
+  startBtn.removeAttribute('title');
+  pidModal.classList.remove('show');
+  // 코드 확인 후 → 파일 저장 필수 안내 모달 (확인해야 녹화 진행)
+  $('saveNoticeModal').classList.add('show');
+}
+
+// ═══ 통합 흐름 컨트롤러 (STEP 0~5) ═══
+//  0 코드발급(pidModal) · 1 사전설문 · 2 영상 · 3 녹화+업로드 · 4 사후설문 · 5 완료
+const stepOverlay = $('stepOverlay');
+function setStepDots(activeIdx) {
+  document.querySelectorAll('.step-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === activeIdx);
+    d.classList.toggle('done', i < activeIdx);
+  });
+}
+function showPane(id) {
+  document.querySelectorAll('.step-pane').forEach(p => p.style.display = 'none');
+  if (id) $(id).style.display = 'block';
+}
+
+// ═══ 분리 방식 흐름 컨트롤러 ═══
+//  코드입력(모달) → 녹화 → 업로드 → 사후설문 링크
+function goToStep(step) {
+  const code = pidInput.value || '------';
+  if (step === 'record') {
+    stepOverlay.classList.remove('show');
+    const hint = $('recordStepHint');
+    if (hint) hint.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    initCamera();   // 이 시점에 카메라·모델 로딩
+  }
+  else if (step === 'post') {
+    // 업로드 완료 → 사후 설문 안내 화면 (Tally 링크는 새 탭/이동)
+    $('stepTitle').textContent = '마지막 단계 · 사후 설문';
+    $('stepLabel').textContent = '사후';
+    setStepDots(2);
+    $('postCodeEcho').textContent = code;
+    showPane('panePost');
+    stepOverlay.classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function showPidErrorMsg(msg) {
+  pidError.textContent = msg;
+  codeInput.style.borderColor = 'var(--red)';
+  codeInput.focus();
+  setTimeout(() => { codeInput.style.borderColor = ''; }, 1500);
+}
+
+// Initially disable START until code is issued & saved
+startBtn.disabled = true;
+startBtn.title = '먼저 참여 코드를 발급·저장해주세요';
+
+// ─── Wire ───
+startBtn.addEventListener('click', startRecording);
+stopBtn.addEventListener('click', stopRecording);
+// 녹화 완료 → 사후 설문 열기 / 다시 찍기
+$('btnGoTally').addEventListener('click', openTallySurvey);
+$('btnRetake').addEventListener('click', retakeRecording);
+// 파일 저장 필수 안내 모달
+$('saveNoticeChk').addEventListener('change', () => {
+  $('btnSaveNoticeOk').disabled = !$('saveNoticeChk').checked;
+});
+$('btnSaveNoticeOk').addEventListener('click', () => {
+  $('saveNoticeModal').classList.remove('show');
+  goToStep('record');
+});
+// Code input modal
+$('btnPidConfirm').addEventListener('click', confirmCodeSaved);
+codeInput.addEventListener('input', () => {
+  // 자동 대문자화 + 실시간 형식 검증
+  const pos = codeInput.selectionStart;
+  codeInput.value = codeInput.value.toUpperCase();
+  codeInput.setSelectionRange(pos, pos);
+  if (pidError.textContent) pidError.textContent = '';
+  validateCodeField();
+});
+codeInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); confirmCodeSaved(); }
+});
+pidEditBtn.addEventListener('click', () => {
+  if (isRecording) return;
+  showPidModal();
+});
+// ─── 분리 방식 단계 버튼 ───
+// 사후 설문: 새 창으로 Tally 열기
+$('btnOpenPost').addEventListener('click', () => {
+  window.open(CONFIG.tallyPostUrl, '_blank', 'noopener');
+});
+window.addEventListener('beforeunload', (e) => {
+  if (isRecording) { e.preventDefault(); e.returnValue = '녹화 중입니다. 종료하면 데이터가 손실됩니다.'; }
+});
+
+startFlow();
+</script>
+</body>
+</html>
